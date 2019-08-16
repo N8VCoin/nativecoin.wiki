@@ -1,20 +1,20 @@
-There are two variations of the PIVX program available; one with a graphical user interface (usually referred to as just PIVX), and a 'headless' version (called [[pivxd]]). They are completely compatible with each other, and take the same command-line arguments, read the same configuration file, and read and write the same data files. You can run one copy of either PIVX or pivxd on your system at a time (if you accidently try to launch another, the copy will let you know that PIVX or pivxd is already running and will exit).
+There are two variations of the NativeCoin program available; one with a graphical user interface (usually referred to as just NativeCoin), and a 'headless' version (called [[nativecoind]]). They are completely compatible with each other, and take the same command-line arguments, read the same configuration file, and read and write the same data files. You can run one copy of either NativeCoin or nativecoind on your system at a time (if you accidently try to launch another, the copy will let you know that NativeCoin or nativecoind is already running and will exit).
 
 __TOC__
 
 ==Linux Quickstart==
 
-The simplest way to start from scratch with the command line client, automatically syncing blockchain and creating a wallet, is to just run this command (without arguments) from the directory containing your pivxd binary:
+The simplest way to start from scratch with the command line client, automatically syncing blockchain and creating a wallet, is to just run this command (without arguments) from the directory containing your nativecoind binary:
 
-  ./pivxd
+  ./nativecoind
 
 To run with the standard GUI interface:
 
-  ./pivx-qt
+  ./nativecoin-qt
 
 ==Command-line arguments==
 
-These commands are accurate as of PIVX Core version '''v3.0.6'''.
+These commands are accurate as of NativeCoin Core version '''v1.0.0'''.
 
 {| style="valign:top;"
 ! scope="col" style="width: 20pt;border: 0px" |
@@ -33,7 +33,7 @@ These commands are accurate as of PIVX Core version '''v3.0.6'''.
 |-
 | &nbsp; || -checkblocks=&lt;n&gt; || How many blocks to check at startup (default: 500, 0 = all)
 |-
-| &nbsp; || -conf=&lt;file&gt; || Specify configuration file (default: pivx.conf)
+| &nbsp; || -conf=&lt;file&gt; || Specify configuration file (default: nativecoin.conf)
 |-
 | &nbsp; || -datadir=&lt;dir&gt; || Specify data directory
 |-
@@ -47,7 +47,7 @@ These commands are accurate as of PIVX Core version '''v3.0.6'''.
 |-
 | &nbsp; || -par=&lt;n&gt; || Set the number of script verification threads (-8 to 16, 0 = auto, &lt;0 = leave that many cores free, default: 0)
 |-
-| &nbsp; || -pid=&lt;file&gt; || Specify pid file (default: pivxd.pid)
+| &nbsp; || -pid=&lt;file&gt; || Specify pid file (default: nativecoind.pid)
 |-
 | &nbsp; || -reindex || Rebuild block chain index from current blk000??.dat files on startup
 |-
@@ -177,7 +177,7 @@ These commands are accurate as of PIVX Core version '''v3.0.6'''.
 |-
 | colspan="3" | <br /> '''Debugging/Testing options:'''
 |-
-| &nbsp; || -debug=&lt;category&gt; || Output debugging information (default: 0, supplying &lt;category&gt; is optional). If &lt;category&gt; is not supplied, output all debugging information.&lt;category&gt; can be: addrman, alert, bench, coindb, db, lock, rand, rpc, selectcoins, tor, mempool, net, proxy, pivx, (obfuscation, swiftx, masternode, mnpayments, mnbudget, zero), qt.
+| &nbsp; || -debug=&lt;category&gt; || Output debugging information (default: 0, supplying &lt;category&gt; is optional). If &lt;category&gt; is not supplied, output all debugging information.&lt;category&gt; can be: addrman, alert, bench, coindb, db, lock, rand, rpc, selectcoins, tor, mempool, net, proxy, nativecoin, (obfuscation, swiftx, masternode, mnpayments, mnbudget, zero), qt.
 |-
 | &nbsp; || -gen || Generate coins (default: 0)
 |-
@@ -197,7 +197,7 @@ These commands are accurate as of PIVX Core version '''v3.0.6'''.
 |-
 | &nbsp; || -testnet || Use the test network
 |-
-| &nbsp; || -litemode=&lt;n&gt; || Disable all PIVX specific functionality (Masternodes, Zerocoin, SwiftX, Budgeting) (0-1, default: 0)
+| &nbsp; || -litemode=&lt;n&gt; || Disable all Nativecoin specific functionality (Masternodes, Zerocoin, SwiftX, Budgeting) (0-1, default: 0)
 |-
 |-
 | colspan="3" | <br /> '''Staking options:'''
@@ -292,53 +292,53 @@ These commands are accurate as of PIVX Core version '''v3.0.6'''.
 
 Many of the boolean options can also be set to off by specifying them with a "no" prefix: e.g. -nodnseed.
 
-==Pivx.conf Configuration File==
+==nativecoin.conf Configuration File==
 All command-line options (except for -conf) may be specified in a configuration file, and all configuration file options may also be specified on the command line. Command-line options override values set in the configuration file.
 
 The configuration file is a list of setting=value pairs, one per line, with optional comments starting with the '#' character.
 
-An empty configuration file is automatically created on first run. By default, PIVX (or pivxd) will look for a file named 'pivx.conf' in the PIVX [[data directory]], but both the data directory and the configuration file path may be changed using the -datadir and -conf command-line arguments.
+An empty configuration file is automatically created on first run. By default, NativeCoin (or nativecoind) will look for a file named 'nativecoin.conf' in the NativeCoinCore [[data directory]], but both the data directory and the configuration file path may be changed using the -datadir and -conf command-line arguments.
 {|
 ! Operating System
-! Default PIVX datadir
+! Default NativeCoinCore datadir
 ! Typical path to configuration file
 |-
 | Windows
-| %APPDATA%\PIVX\
-| C:\Users\username\AppData\Roaming\PIVX\pivx.conf
+| %APPDATA%\NativeCoinCore\
+| C:\Users\username\AppData\Roaming\NativeCoinCore\nativecoin.conf
 |-
 | Linux
-| $HOME/.pivx/
-| /home/username/.pivx/pivx.conf
+| $HOME/.nativecoin/
+| /home/username/.nativecoin/nativecoin.conf
 |-
 | Mac OSX
-| $HOME/Library/Application Support/PIVX/
-| /Users/username/Library/Application Support/PIVX/pivx.conf
+| $HOME/Library/Application Support/Nativecoin/
+| /Users/username/Library/Application Support/Nativecoin/nativecoin.conf
 |}
 
-Note: if running PIVX in testnet mode, the sub-folder "testnet4" will be appended to the data directory automatically.
+Note: if running NativeCoin in testnet mode, the sub-folder "testnet4" will be appended to the data directory automatically.
 
-==Sample Pivx.conf==
+==Sample nativecoin.conf==
 
-See https://github.com/pivx-project/pivx/blob/master/contrib/debian/examples/pivx.conf for an up-to-date sample.
+See https://github.com/N8VCOIN/nativecoin/blob/master/contrib/debian/examples/nativecoin.conf for an up-to-date sample.
 
 ==Platforms==
 ===Windows===
 
 ====Start automatically====
-To configure the PIVX client to start automatically:
+To configure the NativeCoin client to start automatically:
 
 You might use the configuration-file, or the GUI-Settings:
 
 Settings -> Options
 
 then mark the checkbox titled:
- [X] Start PIVX on system startup
+ [X] Start NativeCoin on system startup
 
 
 
 ====Batch automation====
-To work with batch, you have to start the daemon (pivxd.exe). The pivxd.exe run with option "-server" will respond with GUI-messages you are not able to process its answers.
+To work with batch, you have to start the daemon (nativecoind.exe). The nativecoind.exe run with option "-server" will respond with GUI-messages you are not able to process its answers.
 
 ===Mac===
 
